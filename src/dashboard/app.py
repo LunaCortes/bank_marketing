@@ -20,9 +20,26 @@ from src.utils.config import API_HOST, API_PORT
 from src.utils.logging_config import logger
 
 import httpx
+import os
 
 # URL base de la API
-API_BASE_URL = f"http://api:8000/api/v1"
+# En Railway, usar variable de entorno RAILWAY_PUBLIC_DOMAIN o API_URL
+# En Docker Compose, usar el nombre del servicio
+# En desarrollo local, usar localhost
+if os.getenv("API_URL"):
+    # Si se proporciona API_URL explícitamente, usarla
+    API_BASE_URL = f"{os.getenv('API_URL')}/api/v1"
+elif os.getenv("RAILWAY_PUBLIC_DOMAIN"):
+    # En Railway, usar el dominio público si está disponible
+    API_BASE_URL = f"https://{os.getenv('RAILWAY_PUBLIC_DOMAIN')}/api/v1"
+elif os.getenv("API_HOST") and os.getenv("API_PORT"):
+    # Usar variables de entorno individuales
+    API_BASE_URL = f"http://{os.getenv('API_HOST')}:{os.getenv('API_PORT')}/api/v1"
+else:
+    # Fallback: intentar con el nombre del servicio Docker o localhost
+    API_HOST = os.getenv("API_HOST", "api")
+    API_PORT = os.getenv("API_PORT", "8000")
+    API_BASE_URL = f"http://{API_HOST}:{API_PORT}/api/v1"
 
 # Inicializar la app Dash
 app = dash.Dash(

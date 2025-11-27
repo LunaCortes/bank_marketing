@@ -35,9 +35,9 @@ Thumbs.db
 .env.local
 .env.*.local
 
-# Docker (no necesario en Railway)
+# Docker Compose (no necesario en Railway, pero mantener Dockerfiles)
 docker-compose.yml
-docker/
+docker/docker-compose.yml
 
 # Scripts de AWS (no necesarios en Railway)
 scripts/aws/

@@ -17,7 +17,14 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Copiar código de la aplicación
 COPY . .
 
-# Exponer puerto
+# Crear directorios necesarios
+RUN mkdir -p logs models data/raw data/processed
+
+# Variables de entorno para Railway
+ENV PYTHONUNBUFFERED=1
+ENV PYTHONDONTWRITEBYTECODE=1
+
+# Exponer puerto (Railway asignará el puerto dinámicamente)
 EXPOSE 8050
 
 # Comando para ejecutar el dashboard

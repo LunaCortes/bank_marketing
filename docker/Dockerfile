@@ -32,7 +32,11 @@ COPY . .
 # Crear directorios necesarios
 RUN mkdir -p logs models data/raw data/processed
 
-# Exponer puerto
+# Variables de entorno para Railway
+ENV PYTHONUNBUFFERED=1
+ENV PYTHONDONTWRITEBYTECODE=1
+
+# Exponer puerto (Railway asignará el puerto dinámicamente)
 EXPOSE 8000
 
 # Comando para ejecutar la API

@@ -109,6 +109,49 @@ Esto iniciará automáticamente:
 - **Documentación API**: http://localhost:8000/docs
 - **Dashboard**: http://localhost:8050
 
+## 🚂 Despliegue en Railway (Recomendado)
+
+Railway es la forma más sencilla de desplegar este proyecto en la nube.
+
+### Inicio Rápido
+
+1. **Crear proyecto en Railway**:
+   - Ve a [Railway](https://railway.app) y crea un nuevo proyecto
+   - Conecta tu repositorio GitHub/GitLab
+   - Railway detectará automáticamente el `railway.json`
+
+2. **Agregar PostgreSQL**:
+   - En Railway, haz clic en "+ New" → "Database" → "Add PostgreSQL"
+   - Railway configurará automáticamente `DATABASE_URL`
+
+3. **Desplegar API**:
+   - Railway desplegará automáticamente usando el Dockerfile configurado
+   - El servicio usará `run_api.py` que maneja `$PORT` automáticamente
+
+4. **Entrenar modelo**:
+   ```bash
+   # Opción A: Usando Railway CLI
+   railway run python train_model.py
+   
+   # Opción B: Desde la terminal de Railway en el dashboard
+   python train_model.py
+   ```
+
+5. **Generar dominio público**:
+   - En el servicio API → Settings → "Generate Domain"
+   - Tu API estará disponible en `https://tu-api.up.railway.app`
+
+**Ver documentación completa**: [docs/RAILWAY_DEPLOYMENT.md](docs/RAILWAY_DEPLOYMENT.md)
+
+### Variables de Entorno en Railway
+
+Railway configura automáticamente:
+- ✅ `DATABASE_URL` - Proporcionada por el servicio PostgreSQL
+- ✅ `PORT` - Asignado automáticamente
+- ✅ `RAILWAY_PUBLIC_DOMAIN` - Si generas un dominio público
+
+No necesitas configurar nada manualmente, ¡Railway lo hace por ti!
+
 ## ☁️ Despliegue en AWS
 
 Para desplegar este proyecto en AWS EC2, consulta la [Guía de Despliegue en AWS](docs/AWS_DEPLOYMENT.md).
